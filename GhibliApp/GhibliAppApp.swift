@@ -11,7 +11,7 @@ import SwiftUI
 struct GhibliAppApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+           // FilmListView(filmsViewModel: MockGhibliService())
         }
     }
 }
