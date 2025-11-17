@@ -20,7 +20,7 @@ class FilmsViewModel {
     }
     
     var state: State = .idle
-    var films: [Film] = []
+//    var films: [Film] = []
     
     private let service: GhibliService
     
@@ -42,6 +42,15 @@ class FilmsViewModel {
         } catch {
             self.state = .error("Unknown Error")
         }
+    }
+    
+    
+    //MARK: - Preview
+    
+    static var example: FilmsViewModel {
+        let vm = FilmsViewModel(service: MockGhibliService())
+        vm.state = .loaded([Film.example, Film.exampleFavorite])
+        return vm
     }
 }
 

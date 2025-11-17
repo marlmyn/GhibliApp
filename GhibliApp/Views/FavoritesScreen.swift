@@ -14,9 +14,13 @@ struct FavoritesScreen: View {
     
     var films: [Film] {
         //TODO: get favorites
-        // retrieve ids from storage
-        //get data for favorite ids from data
-        return []
+        let favorites = favoritesViewModel.favoriteIDs
+        switch filmsViewModel.state {
+            case .loaded(let films) :
+                return films.filter { favorites.contains($0.id) }
+            default: return []
+        }
+        
     }
     
     var body: some View {
@@ -34,5 +38,6 @@ struct FavoritesScreen: View {
 }
 
 #Preview {
-    FavoritesScreen(filmsViewModel: FilmsViewModel(service: MockGhibliService()), favoritesViewModel: FavoritesViewModel(service: MockFavoriteStorage()))
+    FavoritesScreen(filmsViewModel: FilmsViewModel.example,
+                    favoritesViewModel: FavoritesViewModel.example)
 }

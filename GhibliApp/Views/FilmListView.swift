@@ -23,7 +23,7 @@ struct FilmListView: View {
             }
         }
         .navigationDestination(for: Film.self) { film in
-            FilmDetailScreen(film: film)
+            FilmDetailScreen(film: film, favoritesViewModel: favoritesViewModel)
         }
         
     }
@@ -34,12 +34,8 @@ private struct FilmRow: View {
     let film: Film
     let favoritesViewModel: FavoritesViewModel
     
-    var isFavorite: Bool {
-        favoritesViewModel.isFavorite(filmID: film.id)
-    }
-    
     var body: some View {
-        HStack {
+        HStack(alignment: .top) {
             FilmImageView(urlPath: film.image)
                 .frame(width: 100, height: 150)
             
@@ -49,14 +45,13 @@ private struct FilmRow: View {
                         .bold()
                     
                     Spacer()
-                    Button {
-                        favoritesViewModel.toggleFavorite(filmID: film.id)
-                    } label: {
-                        Image(systemName: isFavorite ? "heart.fill" : "heart")
-                            .foregroundStyle(isFavorite ? Color.pink : Color.gray)
-                    }
+                    FavoriteButton(filmID: film.id,
+                                 favoritesViewModel: favoritesViewModel)
                     .buttonStyle(.plain)
+                    .controlSize(.large)
                 }
+                .padding(.bottom, 5)
+                
                 Text("Directed by \(film.director)")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
@@ -65,6 +60,7 @@ private struct FilmRow: View {
                     .font(.caption)
                     .foregroundColor(.secondary)
             }
+            .padding(.top)
         }
     }
 }
